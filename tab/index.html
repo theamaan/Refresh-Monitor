@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power BI Refresh Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Teams JS SDK -->
+  <script src="https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <svg class="header-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="10" width="3" height="8" rx="1" fill="#F2C811"/>
+          <rect x="7" y="6"  width="3" height="12" rx="1" fill="#F2C811"/>
+          <rect x="12" y="2" width="3" height="16" rx="1" fill="#F2C811"/>
+          <path d="M17 4l-4 4" stroke="#F2C811" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h1 class="app-title">Power BI Refresh Monitor</h1>
+      </div>
+      <div class="header-right">
+        <span id="last-updated" class="last-updated"></span>
+        <button id="refresh-btn" class="refresh-btn" title="Refresh now" aria-label="Refresh now">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.65 2.35A8 8 0 1 0 15 8h-2a6 6 0 1 1-1.06-3.39L10 6h5V1l-1.35 1.35z"
+                  fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <div id="loading" class="state-panel" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading refresh data…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error" class="state-panel hidden" role="alert">
+      <svg viewBox="0 0 20 20" class="state-icon error-icon" aria-hidden="true">
+        <circle cx="10" cy="10" r="9" stroke="#d13438" stroke-width="1.5" fill="none"/>
+        <path d="M10 5v6M10 13v1" stroke="#d13438" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p id="error-msg">Could not load data.</p>
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty" class="state-panel hidden">
+      <p>No data yet. Run the Power Automate flow manually to populate the cache.</p>
+    </div>
+
+    <!-- Data table -->
+    <div id="table-wrapper" class="table-wrapper hidden" role="region" aria-label="Refresh status table">
+      <table class="refresh-table" aria-label="Power BI refresh status">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Last Refresh</th>
+            <th scope="col">Next Refresh</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Rows injected by app.js -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

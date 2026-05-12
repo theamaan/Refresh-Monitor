@@ -1,0 +1,279 @@
+/* ============================================================
+   style.css — Power BI Refresh Monitor Teams Tab
+   Supports Teams default, dark, and high-contrast themes via
+   data-theme attribute set by app.js.
+   ============================================================ */
+
+/* ---- Reset / base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Theme variables ---- */
+:root,
+[data-theme="default"] {
+  --bg:           #f5f5f5;
+  --surface:      #ffffff;
+  --border:       #e0e0e0;
+  --text-primary: #242424;
+  --text-subtle:  #616161;
+  --accent:       #0f6cbd;
+  --header-bg:    #f0f4fa;
+  --row-hover:    #f0f4fa;
+  --shadow:       0 1px 4px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --bg:           #1f1f1f;
+  --surface:      #292929;
+  --border:       #3d3d3d;
+  --text-primary: #f3f2f1;
+  --text-subtle:  #a0a0a0;
+  --accent:       #479ef5;
+  --header-bg:    #323232;
+  --row-hover:    #333333;
+  --shadow:       0 1px 4px rgba(0,0,0,0.4);
+}
+
+[data-theme="contrast"] {
+  --bg:           #000000;
+  --surface:      #000000;
+  --border:       #ffffff;
+  --text-primary: #ffffff;
+  --text-subtle:  #ffff00;
+  --accent:       #ffff00;
+  --header-bg:    #000000;
+  --row-hover:    #1a1a1a;
+  --shadow:       none;
+}
+
+/* ---- Layout ---- */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+}
+
+/* ---- Header ---- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.last-updated {
+  font-size: 12px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.refresh-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.refresh-btn:hover {
+  background: var(--header-bg);
+}
+
+.refresh-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- State panels (loading / error / empty) ---- */
+.state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-subtle);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.state-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.hidden { display: none !important; }
+
+/* Spinner */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---- Table ---- */
+.table-wrapper {
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.refresh-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.refresh-table thead tr {
+  background: var(--header-bg);
+}
+
+.refresh-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.refresh-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.refresh-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.refresh-table tbody tr:hover td {
+  background: var(--row-hover);
+}
+
+.col-name {
+  font-weight: 500;
+  white-space: normal;
+  min-width: 160px;
+  max-width: 280px;
+}
+
+/* ---- Status badges ---- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-completed {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.badge-failed {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+.badge-unknown {
+  background: #fff4ce;
+  color: #835c00;
+}
+
+.badge-disabled {
+  background: #ebebeb;
+  color: #616161;
+}
+
+[data-theme="dark"] .badge-completed {
+  background: #063b06;
+  color: #54b054;
+}
+
+[data-theme="dark"] .badge-failed {
+  background: #3e0a0a;
+  color: #e8696b;
+}
+
+[data-theme="dark"] .badge-unknown {
+  background: #3b2d00;
+  color: #f8d267;
+}
+
+[data-theme="dark"] .badge-disabled {
+  background: #333;
+  color: #999;
+}
+
+[data-theme="contrast"] .badge {
+  border: 1px solid currentColor;
+  background: transparent;
+}
